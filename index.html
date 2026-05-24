@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>三星堆百年 H5</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #07100f;
+      font-family: "Microsoft YaHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .page {
+      display: none;
+      width: 100%;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 24px;
+      color: white;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(203,154,72,0.18), transparent 28%),
+        radial-gradient(circle at 82% 18%, rgba(75,128,113,0.16), transparent 26%),
+        linear-gradient(180deg,#07100f 0%,#0d1715 48%,#050807 100%);
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 32px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+    }
+
+    .btn {
+      background: rgba(212,174,98,0.15);
+      border: 1px solid rgba(212,174,98,0.5);
+      color: #f4d38a;
+      border-radius: 999px;
+      padding: 12px 24px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.04);
+    }
+
+    .nav {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 100;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.2);
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      width: 40px;
+      background: #d4ae62;
+    }
+
+    .title {
+      font-size: 42px;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-top: 24px;
+    }
+
+    .text {
+      line-height: 2;
+      color: #d6d3d1;
+      margin-top: 18px;
+    }
+
+    .mask {
+      width: 100%;
+      max-width: 320px;
+      margin: auto;
+      display: block;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .item {
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 18px;
+      background: rgba(255,255,255,0.05);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .item:hover {
+      border-color: #d4ae62;
+      background: rgba(212,174,98,0.12);
+    }
+
+    .center {
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PAGE 1 -->
+  <section class="page active">
+    <div class="center">
+
+      <div style="
+        display:inline-block;
+        padding:8px 18px;
+        border-radius:999px;
+        border:1px solid rgba(212,174,98,0.3);
+        background:rgba(212,174,98,0.1);
+        color:#f2d58c;
+        letter-spacing:3px;
+        font-size:12px;
+      ">
+        1929—2029
+      </div>
+
+      <svg class="mask" viewBox="0 0 420 260">
+        <defs>
+          <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#79a38d"/>
+            <stop offset="42%" stop-color="#21483e"/>
+            <stop offset="100%" stop-color="#b88a3f"/>
+          </linearGradient>
+        </defs>
+
+        <path
+          d="M45 122 C62 42 154 22 210 55 C266 22 358 42 375 122 C353 207 263 232 210 198 C157 232 67 207 45 122Z"
+          fill="url(#bronze)"
+        />
+
+        <circle cx="132" cy="117" r="24" fill="#d7a94c"/>
+        <circle cx="288" cy="117" r="24" fill="#d7a94c"/>
+
+        <path
+          d="M110 184 C155 210 265 210 310 184"
+          stroke="#d6a751"
+          stroke-width="8"
+          fill="none"
+          stroke-linecap="round"
+        />
+      </svg>
+
+      <div class="title">
+        一铲一刷<br>
+        一眼千年
+      </div>
+
+      <div class="text">
+        三星堆发现100周年互动纪念H5<br>
+        把目光交给文物，也交给让文物重新被看见的人。
+      </div>
+
+      <div class="card" style="margin-top:28px;text-align:left;">
+        <div style="color:#d4ae62;font-weight:bold;">
+          ✦ 作品聚焦
+        </div>
+
+        <div class="text">
+          考古工作者的辛勤努力<br>
+          三星堆文物的前世今生<br>
+          百年接力中的文明回声
+        </div>
+      </div>
+
+      <button class="btn" onclick="go(1)" style="margin-top:28px;">
+        开始探寻
+      </button>
+
+    </div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="page">
+
+    <h1 class="title">
+      1929 · 第一道光
+    </h1>
+
+    <div class="card" style="margin-top:24px;">
+
+      <div style="
+        height:300px;
+        border-radius:28px;
+        background:
+          radial-gradient(circle at 50% 36%, rgba(229,180,82,.25), transparent 36%),
+          linear-gradient(180deg,#382518,#130d09);
+        position:relative;
+        overflow:hidden;
+      ">
+
+        <div style="
+          width:180px;
+          height:140px;
+          border-radius:42%;
+          border:8px solid #c6a25f;
+          background:#305848;
+          position:absolute;
+          left:50%;
+          top:50%;
+          transform:translate(-50%,-50%);
+        "></div>
+
+      </div>
+
+      <div class="text">
+        1929年，广汉月亮湾一带，一批玉石器从泥土中显露。没人知道，这一次偶然发现，将开启一场持续百年的文明追问。
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PAGE 3 -->
+  <section class="page">
+
+    <h1 class="title">
+      文物图鉴
+    </h1>
+
+    <div class="gallery">
+
+      <div class="item">
+        <h3>青铜纵目面具</h3>
+        <p class="text">
+          夸张的双眼，像是在凝望人间之外的世界。
+        </p>
+      </div>
+
+      <div class="item">
+        <h3>青铜大立人</h3>
+        <p class="text">
+          高冠长衣，象征古蜀文明中的仪式与权力。
+        </p>
+      </div>
+
+      <div class="item">
+        <h3>青铜神树</h3>
+        <p class="text">
+          树、鸟、龙共同构成古蜀人的宇宙想象。
+        </p>
+      </div>
+
+      <div class="item">
+        <h3>太阳轮</h3>
+        <p class="text">
+          象征太阳、时间与秩序。
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PAGE 4 -->
+  <section class="page">
+
+    <h1 class="title">
+      三星堆为何重要
+    </h1>
+
+    <div class="card" style="margin-top:24px;">
+
+      <div class="text">
+        三星堆让人们重新认识长江上游的古蜀文明，也让我们看到中华文明不是单线展开，而是在多区域互动中形成丰富面貌。
+      </div>
+
+    </div>
+
+    <div class="gallery">
+
+      <div class="item center">
+        古蜀文明
+      </div>
+
+      <div class="item center">
+        青铜文化
+      </div>
+
+      <div class="item center">
+        区域交流
+      </div>
+
+      <div class="item center">
+        文明探源
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PAGE 5 -->
+  <section class="page">
+
+    <div class="center">
+
+      <div style="
+        width:120px;
+        height:120px;
+        border-radius:999px;
+        margin:auto;
+        background:rgba(212,174,98,0.15);
+        border:1px solid rgba(212,174,98,0.4);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-size:50px;
+      ">
+        ❤
+      </div>
+
+      <div class="title">
+        文明苏醒时，<br>
+        有人一直俯身。
+      </div>
+
+      <div class="text">
+        一百年，三星堆从泥土走向世界。<br>
+        一百年，考古人从未停止追问。
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- NAV -->
+  <div class="nav">
+    <div class="dot active" onclick="go(0)"></div>
+    <div class="dot" onclick="go(1)"></div>
+    <div class="dot" onclick="go(2)"></div>
+    <div class="dot" onclick="go(3)"></div>
+    <div class="dot" onclick="go(4)"></div>
+  </div>
+
+  <script>
+
+    const pages = document.querySelectorAll(".page");
+    const dots = document.querySelectorAll(".dot");
+
+    let current = 0;
+
+    function go(index) {
+
+      current = index;
+
+      pages.forEach((p) => {
+        p.classList.remove("active");
+      });
+
+      dots.forEach((d) => {
+        d.classList.remove("active");
+      });
+
+      pages[index].classList.add("active");
+      dots[index].classList.add("active");
+    }
+
+    document.addEventListener("keydown", (e) => {
+
+      if (e.key === "ArrowDown") {
+        current = Math.min(current + 1, pages.length - 1);
+        go(current);
+      }
+
+      if (e.key === "ArrowUp") {
+        current = Math.max(current - 1, 0);
+        go(current);
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
